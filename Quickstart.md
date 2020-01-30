@@ -1,5 +1,5 @@
-## Table of contents
-- [Quickstart](#quickstart)
+## Page contents
+- [Setup](#setup)
 - [Declaring and initializing tensors](#Declaring-and-initializing-tensors)
 - [Accessing tensor values](#Accessing-tensor-values)
 - [Some basic math operations](#Some-basic-math-operations)
@@ -7,8 +7,7 @@
   - [Issues on `einsum`](#issues-on-einsum)
 - [Other considerations](#Other-considerations)
 
-## Quickstart
-### Basic setup
+## Setup
 - Add `noe/src` into the include search path, and you are good to go with the basic.
   - In Lazarus IDE: Project > Project Options > Compiler Options > Paths. Then add the path to `noe/src` in "Other unit files (-Fu)".
 ### BLAS backend

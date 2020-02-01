@@ -34,7 +34,7 @@ var
 A tensor filled with a specific value:
 ```delphi
 { 2x3 tensor filled with 1 }
-A := FullTensor([2, 3], 1);
+A := CreateTensor([2, 3], 1);
 PrintTensor(A);
 ```
 
@@ -45,7 +45,7 @@ PrintTensor(A);
 A tensor of random values:
 ```delphi
 { 2x2x3 tensor filled with randomized values }
-B := FullTensor([2, 2, 3]);
+B := CreateTensor([2, 2, 3]);
 PrintTensor(B);
 ```
 
@@ -59,7 +59,7 @@ PrintTensor(B);
 A tensor with specified values:
 ```delphi
 { 2x3 tensor filled with values specified }
-C := FullTensor(
+C := CreateTensor(
   [2, 3],      //--> target shape
 
   [1., 2., 3., //--> the data
@@ -85,9 +85,9 @@ PrintTensor(C);
  [5.00]
  [6.00]]
 ```
-A helper function `RangeF(n)` is provided to generate an ```array of float``` containing values from 0 to n-1. It can be paired with `FullTensor` to initialize a tensor:
+A helper function `RangeF(n)` is provided to generate an ```array of float``` containing values from 0 to n-1. It can be paired with `CreateTensor` to initialize a tensor:
 ```delphi
-A := FullTensor([3,4,5], RangeF(60));
+A := CreateTensor([3,4,5], RangeF(60));
 PrintTensor(A);
 ```
 ```
@@ -109,7 +109,7 @@ PrintTensor(A);
 ## Accessing tensor values
 To access the value of a tensor we can use multidimensional indexing:
 ```delphi
-A := FullTensor([3, 2, 3]);
+A := CreateTensor([3, 2, 3]);
 WriteLn('A:');
 PrintTensor(A);
 
@@ -147,8 +147,8 @@ A at index [1, 1, 0]:
 ## Some basic math operations
 Several basic math operations on tensors are also supported.
 ```delphi
-A := FullTensor([3, 3], 1);
-B := FullTensor([3, 3]);
+A := CreateTensor([3, 3], 1);
+B := CreateTensor([3, 3]);
 WriteLn('A:');
 PrintTensor(A);
 WriteLn('B:');
@@ -165,11 +165,11 @@ PrintTensor(A * B);
 ```
 And some others:
 ```delphi
-A := FullTensor([3,3]) + FullTensor([3, 3], 1);
+A := CreateTensor([3,3]) + CreateTensor([3, 3], 1);
 PrintTensor( Log10(A) );
 PrintTensor( Log2(A) );
 
-A := FullTensor(
+A := CreateTensor(
   [2, 2],
 
   [ 0., 30.,
@@ -181,7 +181,7 @@ PrintTensor( Sin(A) );
 PrintTensor( Cos(A) );
 PrintTensor( Tan(A) );
 
-A := FullTensor(
+A := CreateTensor(
   [2, 2],
   [1., 2.,
    3., 4.]
@@ -194,14 +194,14 @@ Please check `noe.math.pas` for more covered functionalities.
 ## Einsum!
 I also implemented `Einsum` (Einstein's summation convention) function. It mirrors (subset of) numpy's einsum functionality. Using the `Einsum`, many common multi-dimensional, linear algebraic array operations can be represented in a simple fashion. 
 ```delphi
-A := FullTensor(
+A := CreateTensor(
   [3, 3],
 
   [1, 2, 3,
    4, 5, 6,
    7, 8, 9]
 );
-B := FullTensor([3, 4], 2);
+B := CreateTensor([3, 4], 2);
 
 WriteLn('A:'); printtensor(A); WriteLn();
 WriteLn('B:'); printtensor(B); WriteLn();
@@ -238,7 +238,7 @@ WriteLn();
 ```
 It also works on the operations of higher rank tensors:
 ```delphi
-A := FullTensor(
+A := CreateTensor(
   [2, 2, 3],
 
   [1, 2, 3,
@@ -247,7 +247,7 @@ A := FullTensor(
    4, 5, 6,
    7, 8, 9]
 );
-B := FullTensor([3, 4], 2);
+B := CreateTensor([3, 4], 2);
 
 WriteLn('A:'); printtensor(A); WriteLn();
 WriteLn('B:'); printtensor(B); WriteLn();
@@ -261,8 +261,8 @@ printtensor(Einsum('ijk->ikj', [A]));
 WriteLn();
 
 { Note: RangeF(60) generates an array of float from 0 to 59 }
-A := FullTensor([3,4,5], RangeF(60)); 
-B := FullTensor([4,3,2], RangeF(24));
+A := CreateTensor([3,4,5], RangeF(60)); 
+B := CreateTensor([4,3,2], RangeF(24));
 
 WriteLn('tensor contraction:');
 printTensor(Einsum('ijk,jil->kl', [A, B]));

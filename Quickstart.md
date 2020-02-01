@@ -24,8 +24,8 @@ It is always recommended to compile the so/dll/dylib yourself, **especially for 
 ## Declaring and initializing tensors
 ```delphi
 uses
-  noe.core, // --> main unit
-  noe.math  // --> extending standard math unit
+  noe, // main unit
+  noe.math  // extending standard math unit
 
 var
   A, B, C: TTensor; 

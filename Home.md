@@ -11,3 +11,4 @@ Welcome to the noe wiki!
 * Practical examples
   * Optical digit recognition
   * Autoencoder for dimensionality reduction
+  * Generative adversarial network

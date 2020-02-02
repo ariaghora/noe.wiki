@@ -1,0 +1,1 @@
+The description will be available soon. For now kindly check the full source code [here](https://github.com/ariaghora/noe/blob/noe-dev/examples/console/optdigits.lpr).

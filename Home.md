@@ -9,6 +9,6 @@ Welcome to the noe wiki!
   * Low-level API: utilizing autograd to build a neural network
   * Higher-level API: a highlight of noe's key features
 * Practical examples
-  * Optical digit recognition
+  * [Optical digit recognition](https://github.com/ariaghora/noe/wiki/Optical-digit-recognition)
   * Autoencoder for dimensionality reduction
   * Generative adversarial network
